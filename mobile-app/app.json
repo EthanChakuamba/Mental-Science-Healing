@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Mucusless Healing",
+    "slug": "mucusless-healing",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "mucusless",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1B3B2B"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.mucusless.healing",
+      "buildNumber": "1",
+      "infoPlist": {
+        "UIBackgroundModes": ["audio"],
+        "NSCameraUsageDescription": "Mucusless Healing uses the camera to scan QR codes printed on herbal packages and dispensary signage.",
+        "NSPhotoLibraryAddUsageDescription": "Save shared quote images to your photo library."
+      }
+    },
+    "android": {
+      "package": "app.mucusless.healing",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1B3B2B"
+      },
+      "permissions": ["CAMERA", "VIBRATE", "POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM", "WAKE_LOCK"]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Mucusless & Mental Science Healing",
+      "shortName": "Mucusless",
+      "backgroundColor": "#F5F2EB",
+      "themeColor": "#1B3B2B",
+      "description": "A daily rhythm of traditional herbs, clean nourishment and mental stillness."
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-notifications", { "color": "#1B3B2B" }],
+      ["expo-camera", { "cameraPermission": "Allow Mucusless Healing to scan herbal dispensary QR codes." }],
+      ["expo-av", { "microphonePermission": false }],
+      ["expo-secure-store", { "configureAndroidBackup": true }]
+    ],
+    "extra": {
+      "eas": { "projectId": "00000000-0000-0000-0000-000000000000" }
+    },
+    "owner": "mucusless"
+  }
+}

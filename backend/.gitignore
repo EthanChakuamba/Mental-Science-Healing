@@ -1,0 +1,9 @@
+node_modules/
+.env
+uploads/audio/*.mp3
+uploads/audio/*.wav
+uploads/covers/*
+!uploads/audio/.gitkeep
+!uploads/covers/.gitkeep
+npm-debug.log*
+.DS_Store

@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend: API server (F5)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/backend",
+      "program": "${workspaceFolder}/backend/src/server.js",
+      "envFile": "${workspaceFolder}/backend/.env",
+      "env": { "NODE_ENV": "development", "PORT": "4000" },
+      "restart": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Backend: init/reset DB",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/backend",
+      "program": "${workspaceFolder}/backend/src/scripts/initDb.js",
+      "args": ["--fresh"],
+      "envFile": "${workspaceFolder}/backend/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Admin portal: Vite dev (no debug)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/admin-portal",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Mobile: Expo dev server (no debug)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/mobile-app",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["expo", "start"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

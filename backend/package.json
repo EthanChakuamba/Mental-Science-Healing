@@ -1,0 +1,23 @@
+{
+  "name": "mucusless-healing-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the Mucusless & Mental Science Healing App (Express + PostgreSQL)",
+  "main": "src/server.js",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node src/scripts/initDb.js",
+    "db:init:fresh": "node src/scripts/initDb.js --fresh"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.11.5",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {}
+}

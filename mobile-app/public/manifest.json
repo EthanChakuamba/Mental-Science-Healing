@@ -1,0 +1,14 @@
+{
+  "name": "Mucusless & Mental Science Healing",
+  "short_name": "Mucusless",
+  "description": "A daily rhythm of traditional herbs, clean nourishment and mental stillness.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F2EB",
+  "theme_color": "#1B3B2B",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/assets/icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/favicon.png", "sizes": "48x48 96x96", "type": "image/png" }
+  ]
+}
