@@ -7,18 +7,17 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "scheme": "mucusless",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#1B3B2B"
-    },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "app.mucusless.healing",
       "buildNumber": "1",
       "infoPlist": {
-        "UIBackgroundModes": ["audio"],
+        "UIBackgroundModes": [
+          "audio"
+        ],
         "NSCameraUsageDescription": "Mucusless Healing uses the camera to scan QR codes printed on herbal packages and dispensary signage.",
         "NSPhotoLibraryAddUsageDescription": "Save shared quote images to your photo library."
       }
@@ -30,7 +29,13 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1B3B2B"
       },
-      "permissions": ["CAMERA", "VIBRATE", "POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM", "WAKE_LOCK"]
+      "permissions": [
+        "CAMERA",
+        "VIBRATE",
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM",
+        "WAKE_LOCK"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -44,13 +49,46 @@
     },
     "plugins": [
       "expo-router",
-      ["expo-notifications", { "color": "#1B3B2B" }],
-      ["expo-camera", { "cameraPermission": "Allow Mucusless Healing to scan herbal dispensary QR codes." }],
-      ["expo-av", { "microphonePermission": false }],
-      ["expo-secure-store", { "configureAndroidBackup": true }]
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#1B3B2B"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1B3B2B"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Mucusless Healing to scan herbal dispensary QR codes."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": true
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      "expo-asset"
     ],
     "extra": {
-      "eas": { "projectId": "00000000-0000-0000-0000-000000000000" }
+      "eas": {
+        "projectId": "00000000-0000-0000-0000-000000000000"
+      }
     },
     "owner": "mucusless"
   }

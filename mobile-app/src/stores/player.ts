@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Audio, InterruptionModeIOS, InterruptionModeAndroid } from 'expo-av';
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import type { AudioLesson } from '../lib/api';
 import { audioApi } from '../lib/api';
 import { getDownloadedAudio } from '../lib/db';
@@ -30,20 +30,19 @@ type PlayerState = {
   stop: () => Promise<void>;
 };
 
-let sound: Audio.Sound | null = null;
+let player: AudioPlayer | null = null;
 let sleepTimeout: ReturnType<typeof setTimeout> | null = null;
 let audioModeReady = false;
 
 async function ensureAudioMode() {
   if (audioModeReady) return;
   try {
-    await Audio.setAudioModeAsync({
-      staysActiveInBackground: true,
-      playsInSilentModeIOS: true,
-      shouldDuckAndroid: true,
-      interruptionModeIOS: InterruptionModeIOS.DoNotMix,
-      interruptionModeAndroid: InterruptionModeAndroid.DoNotMix,
+    await setAudioModeAsync({
+      playsInSilentMode: true,
+      shouldPlayInBackground: true,
+      interruptionMode: 'doNotMix',
     });
+
     audioModeReady = true;
   } catch {
     // web: Audio mode is unsupported - playback still works.
